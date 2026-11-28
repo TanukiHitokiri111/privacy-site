@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dns · paranoiaprivacy.wiki</title>
+<meta name="description" content="who sees your queries, what doh/dot change, the seams (ip, sni) they leave, and dnssec vs privacy.">
+<link rel="icon" href="/favicon.ico?v=1784315629">
+<link rel="stylesheet" href="style.css?v=1784315629">
+</head>
+<body>
+
+<h1 class="hdv"><span class="blk">.::</span><span class="ttl">dns</span><span class="blk">::.</span></h1>
+<p class="meta">updated 2026-07 · 8 min read · <a href="/">index</a></p>
+
+<p class="lede">before your browser talks to any site, it asks a resolver "what is the ip of this name". by default that question travels in clear text, usually to your isp's resolver. the result is a complete diary of every domain you visit, produced as a side effect of routing and trivially logged. encrypting dns closes one specific seam. it is worth doing and easy to overestimate, so this guide is as much about the limits as the fix.</p>
+
+<h2>what encryption changes</h2>
+<p>dns over https (doh, rfc 8484) or dns over tls (dot, rfc 7858) hides the questions from anyone on the path: the coffee-shop wifi, the isp's middlebox, the hotel network. it does not delete the diary. it moves it to the resolver you chose. this is the vpn lesson again, trust displaced rather than removed. the entire game is deciding who holds the diary and under what written policy.</p>
+
+<h2>dnssec is not privacy</h2>
+<p>a common confusion worth clearing. dnssec signs dns records so you can verify they were not tampered with in transit. that is <strong>integrity</strong>, not confidentiality. dnssec does nothing to hide your queries, and an encrypted resolver (doh/dot) does nothing to prove the answer is authentic. they solve different problems and are best used together, not mistaken for each other.</p>
+
+<h2>the honest limits</h2>
+<p>encrypting dns is one seam, not a cloak. even with it on:</p>
+<ul>
+<li>your isp still sees the <strong>ip addresses</strong> you connect to, which often reveals the destination anyway.</li>
+<li>the site name usually still leaks in the tls handshake's <strong>sni</strong> field, unless encrypted client hello (ech) is deployed on both ends, which is still rolling out.</li>
+<li>your chosen resolver now sees everything your isp used to. that is only an improvement if its logging policy is genuinely better.</li>
+<li>a <strong>vpn does not automatically fix this.</strong> if the vpn client leaks dns outside the tunnel, your isp still sees your lookups. test for dns leaks after connecting.</li>
+</ul>
+<p>newer designs push further. oblivious doh (odoh, rfc 9230) splits knowledge so that no single party sees both who you are and what you asked. useful where available, still niche.</p>
+
+<h2>pick a resolver</h2>
+<p>read the logging policy, then decide whose diary drawer you prefer.</p>
+<ul>
+<li><strong>quad9</strong> (<code>9.9.9.9</code>): swiss-based, no-log policy, blocks known-malicious domains, a foundation rather than an ad company.</li>
+<li><strong>mullvad dns</strong>: no-log, with ad- and tracker-blocking variants, run by a privacy-focused provider.</li>
+<li><strong>cloudflare</strong> (<code>1.1.1.1</code>): very fast and enormous, with an audited privacy policy. some prefer not to route yet more of the web through cloudflare.</li>
+</ul>
+<p>all three beat your isp's default. none is magic, and a large well-run resolver also means a large anonymity set, which cuts both ways.</p>
+
+<h2>setup, from quick to thorough</h2>
+<ul>
+<li><strong>fastest:</strong> firefox settings, dns over https, max protection, pick the provider. covers your browser only.</li>
+<li><strong>better:</strong> configure it system-wide so every app resolves encrypted, not just the browser.</li>
+<li><strong>household:</strong> set it once at the router, and the whole lan is covered.</li>
+</ul>
+<p>a pi-hole is a fine lan-wide ad blocker, but note the nuance. it only helps your privacy <em>from your isp</em> if its own upstream resolver is itself encrypted. by default it is not.</p>
+
+<h2>full hermit mode</h2>
+<p>run your own recursive resolver (unbound) and no third party holds the diary at all. the trade is real. your isp now watches you query the root and authoritative servers directly, so the browsing pattern is visible to them again, just not to a resolver operator. pick your poison based on which adversary sits higher in your <a href="/threat-model">threat model</a>, the resolver operator or the isp.</p>
+
+<h2>sources</h2>
+<ul class="src">
+  <li><span class="n">[1]</span> <a href="https://www.rfc-editor.org/rfc/rfc8484">rfc 8484, dns queries over https (doh)</a></li>
+  <li><span class="n">[2]</span> <a href="https://www.rfc-editor.org/rfc/rfc7858">rfc 7858, dns over tls (dot)</a></li>
+  <li><span class="n">[3]</span> <a href="https://www.rfc-editor.org/rfc/rfc9230">rfc 9230, oblivious doh (odoh)</a></li>
+  <li><span class="n">[4]</span> <a href="https://www.cloudflare.com/learning/dns/dns-security/">cloudflare, dnssec explained</a></li>
+  <li><span class="n">[5]</span> <a href="https://quad9.net/">quad9</a></li>
+  <li><span class="n">[6]</span> <a href="https://mullvad.net/en/help/dns-over-https-and-dns-over-tls">mullvad, encrypted dns</a></li>
+  <li><span class="n">[7]</span> <a href="https://blog.cloudflare.com/oblivious-dns/">cloudflare, oblivious doh</a></li>
+  <li><span class="n">[8]</span> <a href="https://www.privacyguides.org/en/dns/">privacy guides, dns resolvers</a></li>
+</ul>
+
+<p class="center home"><a href="/">[ home ]</a></p>
+<p class="mascot right"><img src="/mascot.gif" alt=""></p>
+<p class="dv end" style="margin-top:1rem">.::&nbsp;&nbsp;eof&nbsp;&nbsp;::.</p>
+
+</body>
+</html>

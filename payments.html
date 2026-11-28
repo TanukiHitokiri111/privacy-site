@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>payments · paranoiaprivacy.wiki</title>
+<meta name="description" content="why bitcoin is a public ledger and monero is cash: stealth addresses, ring signatures, ringct, dandelion++ and fcmp++, plus the honest cost of acquisition.">
+<link rel="icon" href="/favicon.ico?v=1784315629">
+<link rel="stylesheet" href="style.css?v=1784315629">
+</head>
+<body>
+
+<h1 class="hdv"><span class="blk">.::</span><span class="ttl">payments</span><span class="blk">::.</span></h1>
+<p class="meta">updated 2026-07 · 11 min read · <a href="/">index</a></p>
+
+<p class="lede">every card transaction is a named, timestamped, geolocated record, kept for years and shared further than you think: processors, banks, "data partners", and eventually breach dumps. this guide is about not narrating your life to that pipeline. it is not legal advice, and it is not about hiding from a court order. it is about which of the many people who currently see your spending actually need to.</p>
+<div class="legend"><span><span class="badge ok">private</span></span><span><span class="badge mid">know the trade</span></span><span><span class="badge no">not private</span></span></div>
+<h2>cash</h2>
+<p>the original privacy instrument. no account, no ledger, no profile, no counterparty keeping a record of who bought what. still legal, still unbeatable for in-person purchases, and worth using while it exists. notice every push to retire it for what it also is, the removal of the last unmonitored way to pay.</p>
+<h2>prepaid cards and vouchers</h2>
+<p>bought with cash, spent online where accepted. useful for one-off purchases at merchants you would rather keep out of your banking history. read the activation terms first. some issuers demand identity to activate, which quietly defeats the entire purpose. treat them as single-use and don't reload them from a bank account, which would relink them to you.</p>
+<h2>virtual cards</h2>
+<p>one-time or per-merchant card numbers, offered by revolut, privacy.com in the us, and a growing list of banks. be precise about what they protect and what they don't. the merchant never learns your real card number, so a breach of that merchant burns one disposable number instead of your account. subscriptions cannot silently renew forever because you can freeze a single card, and a merchant cannot join your purchase to your identity via the card. but your bank still sees every transaction. this is compartmentalization against merchants and data brokers, not privacy from your bank or the card network.</p>
+<h2><svg class="bico inh" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg>why bitcoin is not private</h2>
+<p>the single most expensive misconception in this space. bitcoin is a <strong>public, permanent ledger</strong>. every amount, every address, and every link between them is visible to anyone, forever. addresses are pseudonymous, not anonymous, and the entire business of chain analysis (chainalysis, elliptic and peers, selling to exchanges and governments) exists to attach names to them by clustering addresses and following flows. paying with bitcoin from an exchange account that holds your id is arguably worse than a card. a card record may age out of some systems, but the blockchain entry never does, and it can be re-analyzed years later with better tools.</p>
+<div class="warn"><b>opt-in privacy marks you</b>bitcoin privacy tools, coinjoin and mixers, are add-ons, imperfect, and legally exposed. the operators of samourai wallet's whirlpool coinjoin were arrested in 2024, and tornado cash developer roman storm was convicted in august 2025 of running an unlicensed money-transmitting business. the tornado cash sanctions themselves tell a more interesting story. ofac sanctioned the mixer's smart contracts in 2022, the fifth circuit ruled in november 2024 (van loon v. treasury) that immutable code is not sanctionable "property", and treasury delisted tornado cash in march 2025. code won that round, its authors did not. and the practical problem survives every court ruling. on a transparent chain, <em>using</em> a mixer visibly flags your coins as "mixed", which some exchanges treat as suspicious and freeze. opt-in anonymity singles you out as one of the few who bothered. default anonymity hides you in the whole crowd. that difference is the entire argument for what follows.</div>
+<h2><svg class="bico inh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0zm-1.788 15.307l-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79h-.005z"/></svg>monero (xmr), private by default</h2>
+<p>monero is the one built so that privacy is mandatory and automatic for everyone, which also means the anonymity set is large and uniform rather than a suspicious minority who opted in. it hides all three things a transaction otherwise leaks, using a separate, purpose-built mechanism for each. the mechanisms are the whole reason "just use monero" is real advice and not hype, so here they are plainly.</p>
+<h3>stealth addresses (hides the receiver)</h3>
+<p>every payment goes to a fresh <strong>one-time address</strong> derived from the recipient's public address. two payments to the same person land on completely different on-chain addresses, so an observer cannot link them, cannot total someone's income, and cannot tie any payment back to a published address. the recipient scans the chain with a private <strong>view key</strong> to find the outputs that belong to them.</p>
+<h3>ring signatures (hides the sender)</h3>
+<p>your real input is signed together with decoy outputs pulled from the chain, and the signature proves that one member of the group authorized the spend without revealing which. the current ring size is 16, so every spend has sixteen equally plausible origins. this is the piece the coming upgrade replaces, see below.</p>
+<h3>ringct (hides the amount)</h3>
+<p>ring confidential transactions conceal how much moved, using pedersen commitments plus range proofs (bulletproofs+) that let the network verify the sums balance and that no coins were created from nothing, all without exposing a single figure.</p>
+<h3>dandelion++ (hides the origin ip)</h3>
+<p>before a transaction is broadcast widely, it is relayed quietly along a random "stem" of nodes, so the ip that first announces it to the world cannot be pinned to where it actually originated. content privacy on the chain, network privacy at propagation.</p>
+<h3>fcmp++, the anonymity set becomes the whole chain</h3>
+<p>the one weakness left in the ring model is the ring's size. sixteen decoys is still sixteen, and sophisticated statistical analysis can occasionally lean on decoy-selection patterns. <strong>full-chain membership proofs (fcmp++)</strong> replace the ring with a zero-knowledge proof that your spend belongs to the <em>entire set of unspent outputs on the chain</em>, millions of them, without revealing which one. crucially, as of mid-2026 this is <strong>not yet live</strong>. the integration has been through independent review (veridise, and a trail of bits audit of the 1a/1b integration in may 2026) and is moving toward a consensus hard fork. the low-quality "it activated in january" posts are wrong. when it does land, monero's anonymity set stops being a small ring and becomes, effectively, everyone. track it. do not claim it as done.</p>
+<h2>acquiring it without kyc</h2>
+<p>the on-ramp is where privacy is usually won or lost, because buying xmr with your name attached and only then "going private" leaves that identity record at the door. after regulated exchanges delisted monero under mica and travel-rule pressure, and after localmonero shut down in 2024, acquisition moved to methods that never ask for id in the first place. four families, in rough order of privacy:</p>
+<ul>
+<li><strong>decentralized p2p exchanges.</strong> haveno is the monero-native dex, a desktop app running entirely over tor with no central operator to shut down or subpoena and no account, the closest successor to localmonero's role. for bitcoin, bisq (and bisq 2, which adds atomic swaps) and robosats (lightning, over tor) play the same part. you trade directly with a counterparty under escrow.</li>
+<li><strong>atomic swaps.</strong> swap btc to xmr directly between wallets with no intermediary holding funds, using the comit protocol via desktop tools such as eigenwallet (formerly unstoppableswap). the most trustless route. slower and more technical.</li>
+<li><strong>privacy aggregators.</strong> trocador scours many no-kyc instant exchangers over tor to find a rate and route, shielding your ip and metadata from the underlying providers.</li>
+<li><strong>cash.</strong> a bitcoin atm for small amounts (id-free under a per-operator threshold, then swap to xmr), or a p2p cash-by-mail trade. the least digital footprint, the most old-fashioned friction.</li>
+</ul>
+<div class="warn"><b>no account is not no logs</b>"no kyc" and "anonymous" are different claims. an instant swapper with no account can still record your ip and the addresses involved, a custodial one can freeze your funds, and small unknown services carry exit-scam risk. two habits close the common leaks: reach these services over tor, and point your wallet (feather, monerujo, cake) at a trusted node, since a hostile "spy node" can log the ip that broadcasts your transaction.</div>
+<p>to choose among all of it, the community-run directory <a href="https://kycnot.me">kycnot.me</a> catalogues and grades no-kyc services, and this wiki has a full <a href="/no-kyc">no-kyc</a> guide covering the same idea well beyond crypto.</p>
+
+<h2>the honest limits</h2>
+<p>monero is not magic, and treating it as such is how people get caught.</p>
+<ul><li><strong>the on-ramp is the exposure.</strong> buying with your name attached and then moving to private methods still leaves that first record. id-free routes are covered in acquiring it without kyc, above.</li><li><strong>your device is the weakest link.</strong> perfect on-chain privacy is worthless if malware reads your wallet, your clipboard, or your screen. endpoint security and <a href="/opsec">opsec</a> come first.</li><li><strong>view keys are optional transparency, not a backdoor.</strong> you can hand an auditor or accountant a view key to prove a payment without giving up spending control. selective, and entirely on your terms.</li></ul>
+<h2>the diary you sell for crumbs</h2>
+<p>loyalty cards are a straight trade, your complete purchase history in exchange for a discount. maybe worth it, maybe not, but make that call consciously, not at the till with a queue behind you.</p>
+<h2>sources</h2>
+<ul class="src">
+  <li><span class="n">[1]</span> <a href="https://www.getmonero.org/get-started/what-is-monero/">monero, what is monero</a></li>
+  <li><span class="n">[2]</span> <a href="https://www.getmonero.org/resources/moneropedia/">monero, moneropedia (stealth addresses, ring signatures, ringct)</a></li>
+  <li><span class="n">[3]</span> <a href="https://www.getmonero.org/2024/04/27/fcmps.html">monero, full-chain membership proofs</a></li>
+  <li><span class="n">[4]</span> <a href="https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf">zero to monero (the cryptography, in depth)</a></li>
+  <li><span class="n">[5]</span> <a href="https://haveno.exchange/">haveno, decentralized xmr exchange</a></li>
+  <li><span class="n">[6]</span> <a href="https://bisq.network/">bisq, decentralized btc exchange</a></li>
+  <li><span class="n">[7]</span> <a href="https://trocador.app/">trocador, privacy swap aggregator</a></li>
+  <li><span class="n">[8]</span> <a href="https://kycnot.me/">kycnot.me, no-kyc services directory</a></li>
+  <li><span class="n">[9]</span> <a href="https://www.steptoe.com/en/news-publications/international-compliance-blog/treasury-department-delists-tornado-cash-following-the-fifth-circuits-decision.html">steptoe, treasury delists tornado cash after the fifth circuit ruling (van loon)</a></li>
+  <li><span class="n">[10]</span> <a href="https://www.privacyguides.org/en/cryptocurrency/">privacy guides, cryptocurrency</a></li>
+</ul>
+
+<p class="center home"><a href="/">[ home ]</a></p>
+<p class="mascot right"><img src="/mascot.gif" alt=""></p>
+<p class="dv end" style="margin-top:1rem">.::&nbsp;&nbsp;eof&nbsp;&nbsp;::.</p>
+
+</body>
+</html>

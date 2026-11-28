@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>threat model · paranoiaprivacy.wiki</title>
+<meta name="description" content="the four questions, a worked example, data minimization, and how to keep the model alive.">
+<link rel="icon" href="/favicon.ico?v=1784315629">
+<link rel="stylesheet" href="style.css?v=1784315629">
+</head>
+<body>
+
+<h1 class="hdv"><span class="blk">.::</span><span class="ttl">threat model</span><span class="blk">::.</span></h1>
+<p class="meta">updated 2026-07 · 9 min read · <a href="/">index</a></p>
+
+<p class="lede">before picking a single tool, know what you are defending against. a threat model is the written answer to that question. without one, privacy degrades into a gadget collection. you stack a vpn, three messengers and an exotic os, and end up exhausted without knowing whether the actual risk is covered. your model does not need to impress anyone. it needs to be honest, and written down where you will see it again.</p>
+
+<h2>the four questions</h2>
+<p>take a sheet of paper, or a local text file, and answer in order. professionals dress this up as assets, adversaries, capabilities and consequences. the plain-language version is identical.</p>
+<ol>
+<li><strong>what am i protecting?</strong> your assets. conversations, a real-world identity, journalistic sources, browsing history, location, specific documents, money. be concrete. "everything" is not an answer and leads nowhere.</li>
+<li><strong>from whom?</strong> your adversary, and their capability. an advertiser, an employer, an abusive ex, a scammer, a landlord, local police, a nation-state. each has wildly different reach, budget and legal power, and therefore demands wildly different countermeasures.</li>
+<li><strong>what happens if it fails?</strong> the consequence. mild embarrassment, lost money, a lost job, harassment, physical danger, prison. severity is what tells you how much effort and inconvenience is rational.</li>
+<li><strong>how much effort can i sustain, for years?</strong> your budget, in time and friction. a protection you abandon after a month protects less than an average one you keep for a decade. be realistic about the habits you will actually maintain.</li>
+</ol>
+
+<h2>a worked example</h2>
+<p>abstract lists do not stick, so walk one through. say your concern is an <strong>intrusive ex who has had physical access to your devices</strong>. assets: your location, your new accounts, your communications. adversary: someone non-technical but highly motivated, who may know your passwords, security answers, and habits, and who may have installed something while holding your phone. consequence: harassment, stalking, real physical risk, so severity is high and effort is justified. the model writes itself into a plan. assume current devices are compromised and start clean. change every password from a device they never touched. turn on two-factor with an app or key, not sms. check for account recovery emails and phone numbers you did not set, and move sensitive conversation to a fresh account on a <a href="/messengers">messenger</a> they do not know about. notice how the four answers produced specific actions, and how different they are from the plan a person "tired of ads" would write. that is the entire point. the model tells you what to do and, just as importantly, what to skip.</p>
+
+<h2>three profiles, to place yourself</h2>
+<table>
+<tr><th>profile</th><th>main adversary</th><th>sensible priorities</th></tr>
+<tr><td>tired of ads and profiling</td><td>data brokers, ad networks, platforms</td><td>content blocker, email aliases, phone permission cleanup, kill the ad id</td></tr>
+<tr><td>exposed to an intrusive person</td><td>someone with past or present device or account access</td><td>account lockdown and 2fa, clean devices, compartmentalization, outside human help</td></tr>
+<tr><td>source, activist, or investigator</td><td>a motivated, resourced adversary with legal power</td><td>strict compartmentalization, tor, disappearing messages, metadata discipline, careful acquisition</td></tr>
+</table>
+<p>most readers are firmly on the first row, and that is fine. the measures there are cheap, simple, and already change a great deal.</p>
+
+<h2>two principles that do a lot of work</h2>
+<p><strong>data minimization.</strong> the safest data is the data that does not exist. before hardening how something is stored, ask whether it needs to be collected, kept, or shared at all. an account you never open, a field you leave blank, a photo you never upload. none of it can leak. this single habit prevents more harm than most tools.</p>
+<p><strong>attack surface.</strong> every app, account, device and connection is a way in. fewer of them means fewer things to secure, fewer things to patch, and fewer things to get wrong. deleting is a security action.</p>
+
+<h2>common mistakes</h2>
+<p><strong>all or nothing.</strong> "google already knows everything, why bother." wrong, and defeatist. data collection comes off in layers, and every layer you remove has value. privacy is not a binary state you have lost, it is a slope you climb back up one step at a time.</p>
+<p><strong>the magic tool.</strong> a vpn moves trust from your isp to a vendor. it does not make you anonymous. distrust any product that promises disappearance in one click, and read what a tool actually does before relying on it.</p>
+<p><strong>fighting the wrong adversary.</strong> defending against an intelligence agency when the real threat is a nosy manager is a great deal of effort spent leaving the actual door wide open. rank by probability, not by fear.</p>
+
+<div class="note"><b>then keep it alive</b>a threat model is not written once. your life changes, your adversaries change, and the tools change, so revisit it when something significant shifts: a breakup, a new job, a move, a new law. reread your four answers, keep the two most probable risks, and address only those first. every other guide on this wiki assumes you have done this and follows the same order, cheap high-impact moves first, the rest later.</div>
+
+<h2>sources</h2>
+<ul class="src">
+  <li><span class="n">[1]</span> <a href="https://ssd.eff.org/module/your-security-plan">eff surveillance self-defense, your security plan</a></li>
+  <li><span class="n">[2]</span> <a href="https://ssd.eff.org/">eff surveillance self-defense, index</a></li>
+  <li><span class="n">[3]</span> <a href="https://www.privacyguides.org/en/basics/threat-modeling/">privacy guides, threat modeling</a></li>
+  <li><span class="n">[4]</span> <a href="https://www.privacyguides.org/en/basics/common-threats/">privacy guides, common threats</a></li>
+  <li><span class="n">[5]</span> <a href="https://securityinabox.org/en/">security in a box, digital security tools and tactics</a></li>
+  <li><span class="n">[6]</span> <a href="https://www.frontlinedefenders.org/en/digital-security">front line defenders, digital protection</a></li>
+  <li><span class="n">[7]</span> <a href="https://www.accessnow.org/help/">access now, digital security helpline</a></li>
+  <li><span class="n">[8]</span> <a href="https://datadetoxkit.org/">data detox kit (tactical tech)</a></li>
+</ul>
+
+<p class="center home"><a href="/">[ home ]</a></p>
+<p class="mascot right"><img src="/mascot.gif" alt=""></p>
+<p class="dv end" style="margin-top:1rem">.::&nbsp;&nbsp;eof&nbsp;&nbsp;::.</p>
+
+</body>
+</html>

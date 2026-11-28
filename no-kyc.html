@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>no kyc · paranoiaprivacy.wiki</title>
+<meta name="description" content="kyc is a honeypot of your identity: how to prefer services that never ask, how to read a no-kyc claim, and the kycnot.me directory.">
+<link rel="icon" href="/favicon.ico?v=1784315629">
+<link rel="stylesheet" href="style.css?v=1784315629">
+</head>
+<body>
+
+<h1 class="hdv"><span class="blk">.::</span><span class="ttl">no kyc</span><span class="blk">::.</span></h1>
+<p class="meta">updated 2026-07 · 9 min read · <a href="/">index</a></p>
+
+<p class="lede">kyc, "know your customer", is the requirement to hand over government id, a selfie, an address, or a phone number before you may use a service. it is sold as fraud prevention. in practice it does two things to you. it builds an ever-growing pile of your identity documents in databases that are breached with grim regularity, and it welds your real name to whatever you then do. this guide is about identity minimization, preferring services that never ask, wherever a legitimate no-ask option exists.</p>
+
+<h2>what kyc actually costs you</h2>
+<p>the privacy case against handing over id is concrete, not ideological.</p>
+<ul>
+<li><strong>honeypots.</strong> every kyc database is a concentrated target: passports, selfies and addresses in one place. exchange and fintech id leaks are a recurring headline, and once your passport scan is in a breach dump it is out forever.</li>
+<li><strong>permanent linkage.</strong> kyc attaches your legal identity to your activity at the source, so everything downstream is pre-deanonymized no matter how careful you are afterward.</li>
+<li><strong>one point unmasks a chain.</strong> a single kyc checkpoint can unravel an otherwise pseudonymous trail. link one address, one account, one number to your name, and correlation does the rest.</li>
+<li><strong>function creep.</strong> data collected "for aml" is reused, sold, shared between companies, and handed over on request. the purpose you consented to is rarely the only purpose.</li>
+</ul>
+
+<h2>the principle of identity minimization</h2>
+<p>it is the <a href="/threat-model">data-minimization</a> rule again, applied to who you are. the id you never hand over cannot leak, be linked, or be subpoenaed. so when a service exists that meets your need without demanding identity, that is the one to use. this is not about hiding from a court. it is about not scattering copies of your passport across dozens of companies that did not need it and cannot keep it safe.</p>
+
+<h2>how to read a "no-kyc" claim</h2>
+<p>the single most important nuance on this page. <strong>no kyc, no account, and anonymous are three different claims</strong>, and marketing blurs them on purpose. before trusting a service, ask:</p>
+<ul>
+<li><strong>does it require identity at all?</strong> id documents, a selfie, a real phone number.</li>
+<li><strong>does it require an account?</strong> account-free is stronger than "account, but no id".</li>
+<li><strong>what does it log?</strong> a swapper with no account can still record your ip and the addresses involved.</li>
+<li><strong>how do you pay?</strong> paying with your bank card can deanonymize a "no-kyc" purchase instantly.</li>
+<li><strong>jurisdiction and openness.</strong> where does it sit legally, and is the code open to inspection.</li>
+</ul>
+<div class="warn"><b>no account is not no logs</b>a custodial "no-kyc" service can still freeze your funds, log your ip, and fold under pressure, and small unknown ones carry real exit-scam risk. treat "no kyc" as one property among several, verify it, and reach these services over <a href="/browser">tor</a> so the network layer does not undo the identity layer.</div>
+
+<h2>kycnot.me, the directory</h2>
+<p>vetting all of this by hand is the hard part, and there is a purpose-built tool for it. <a href="https://kycnot.me">kycnot.me</a> is a free, open-source directory that catalogues services which do not require identity verification, maintained by a single developer (pluja) with the code public on codeberg, and, importantly, with <strong>no ads and no paid listings</strong>. services have repeatedly offered to pay for priority and been refused. it grades each entry, a "never kyc" badge for terms that explicitly promise it, plus trust levels from verified (tested by the team) down through checked, community-submitted, and delisted (removed after documented kyc violations). read the badge, not merely the presence in the list. it runs tor and i2p mirrors, and being open-source you can host or audit it yourself.</p>
+
+<h2>where no-kyc options actually exist</h2>
+<p>kycnot.me sorts services into categories. the ones worth knowing:</p>
+<ul>
+<li><strong>crypto exchange and swap.</strong> the big one, covered in depth on the <a href="/payments">payments</a> page: p2p desks (haveno for monero, bisq and robosats for bitcoin), atomic swaps, and privacy aggregators like trocador.</li>
+<li><strong>vpn.</strong> providers that take cash or crypto and issue a random account number with no email attached. mullvad is the archetype: no username, no email, just a generated number, payable in cash. anonymous payment is what separates a private vpn from a logged one.</li>
+<li><strong>email.</strong> providers that do not demand a phone number to sign up, plus aliasing so no single address links your accounts. see <a href="/email">email</a>.</li>
+<li><strong>sms and phone numbers.</strong> services that rent a number for one-time codes without id, so you never have to hand a site your real number in the first place.</li>
+<li><strong>hosting, vps and domains.</strong> directly relevant if you run anything yourself. privacy-first registrars and hosts that accept crypto and do not demand identity, njalla and 1984 hosting among them. the domain serving this wiki was bought exactly this way.</li>
+<li><strong>e-sim and data, gift cards, marketplaces.</strong> anonymous data sims, gift cards bought with crypto to spend at mainstream shops without a card tied to you, and monero-native marketplaces.</li>
+</ul>
+
+<h2>the honest boundaries</h2>
+<p>two lines worth drawing clearly. first, some services are legally required to perform kyc, regulated fiat banking and licensed exchanges chief among them. this guide is about <em>choosing</em> the many services that do not require it, not about defeating the ones that do. supplying a fake id to a service that mandates real verification is fraud, an entirely different act from using a service that never asks. second, no-kyc is one layer, not a cloak. your network path, your wallet, and your <a href="/opsec">opsec</a> decide whether an id-free purchase is actually private. the id you did not hand over is a large win on its own. treat it as the start of the picture, not the whole of it.</p>
+
+<h2>sources</h2>
+<ul class="src">
+  <li><span class="n">[1]</span> <a href="https://kycnot.me/">kycnot.me, no-kyc services directory</a></li>
+  <li><span class="n">[2]</span> <a href="https://kycnot.me/about">kycnot.me, about and badge system</a></li>
+  <li><span class="n">[3]</span> <a href="https://codeberg.org/pluja/kycnotme">kycnot.me, source code (codeberg)</a></li>
+  <li><span class="n">[4]</span> <a href="https://mullvad.net/en/help/no-logging-data-policy">mullvad, account-number model and cash payment</a></li>
+  <li><span class="n">[5]</span> <a href="https://haveno.exchange/">haveno, decentralized monero exchange</a></li>
+  <li><span class="n">[6]</span> <a href="https://bisq.network/">bisq, decentralized bitcoin exchange</a></li>
+  <li><span class="n">[7]</span> <a href="https://trocador.app/">trocador, privacy swap aggregator</a></li>
+  <li><span class="n">[8]</span> <a href="https://www.privacyguides.org/en/cryptocurrency/">privacy guides, cryptocurrency</a></li>
+</ul>
+
+<p class="center home"><a href="/">[ home ]</a></p>
+<p class="mascot right"><img src="/mascot.gif" alt=""></p>
+<p class="dv end" style="margin-top:1rem">.::&nbsp;&nbsp;eof&nbsp;&nbsp;::.</p>
+
+</body>
+</html>

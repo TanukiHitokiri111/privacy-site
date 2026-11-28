@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metadata · paranoiaprivacy.wiki</title>
+<meta name="description" content="what files leak (exif, docx xml, pdf layers), how to inspect and strip with exiftool and mat2, and why black boxes are not redaction.">
+<link rel="icon" href="/favicon.ico?v=1784315629">
+<link rel="stylesheet" href="style.css?v=1784315629">
+</head>
+<body>
+
+<h1 class="hdv"><span class="blk">.::</span><span class="ttl">metadata</span><span class="blk">::.</span></h1>
+<p class="meta">updated 2026-07 · 8 min read · <a href="/">index</a></p>
+
+<p class="lede">a file is its content plus everything stuck to it: gps coordinates baked into phone photos, author names and revision history in office documents, software chains and hidden layers in pdfs, and the filename itself. you always share more than you see. the fix is a two-step habit, look then clean, and a single principle that trips up even careful people. redaction is removal, not covering up.</p>
+
+<h2>what actually hides in a file</h2>
+<p>the leak is different per format, which is why one habit beats one tool.</p>
+<ul>
+<li><strong>images:</strong> exif, iptc and xmp blocks holding camera model, exact timestamp, settings, and often precise gps. a photo posted from home can broadcast your address.</li>
+<li><strong>office documents (docx, xlsx):</strong> these are really zip archives of xml. inside sit the author name, your username, edit time, and, crucially, <strong>comments and tracked changes</strong>, which are content, not just metadata, and which have ended careers.</li>
+<li><strong>pdf:</strong> a layered format, not a flat picture. it carries producer and author fields, xmp metadata, and can hide whole text layers, annotations, form fields and embedded files beneath what you see.</li>
+<li><strong>audio and video:</strong> id3 and container tags with device, software, dates and sometimes location.</li>
+</ul>
+
+<h2>look first</h2>
+<pre><code><span class="c"># everything the file is willing to admit</span>
+<span class="p">$</span> exiftool report.pdf
+
+<span class="c"># just the location tags, across a whole folder</span>
+<span class="p">$</span> exiftool -gps:all -r ./photos</code></pre>
+<p>run it once on a photo straight from your phone and enjoy the shiver: exact model, precise timestamp, and usually the coordinates where you were standing. inspecting before sending, for anything that matters, should be a reflex.</p>
+
+<h2>clean</h2>
+<pre><code><span class="c"># mat2 writes a cleaned copy next to the original, never touching it</span>
+<span class="p">$</span> mat2 report.pdf
+
+<span class="c"># see what mat2 can find before stripping</span>
+<span class="p">$</span> mat2 --show report.pdf
+
+<span class="c"># images, surgical: strip every tag in place</span>
+<span class="p">$</span> exiftool -all= photo.jpg</code></pre>
+<p>mat2 handles images, pdf, office and audio formats and never modifies the original. for office documents, also run the built-in inspector (word's "inspect document", libreoffice's remove-personal-information option), because comments and tracked changes need explicit removal. when in doubt, export to pdf and then run mat2 on the pdf.</p>
+
+<h2>black boxes are not redaction</h2>
+<p>the most dangerous mistake, and a repeat headline. drawing a black rectangle over text in a pdf hides it on screen while the words stay in the file, one select-all-and-copy away. the same is true of "highlighting" in black or leaving an un-applied redaction annotation. some of the biggest leaks of the past decade were exactly this. real redaction <strong>deletes the underlying content</strong>, strips the metadata, and bakes the result into a new flattened file. the nsa published step-by-step guidance on doing it safely after several government incidents, and the reliable low-tech method is to flatten the page to an image (print-to-image or screenshot) so no text layer survives. always verify by trying to copy from the redacted area, and by reopening in a different reader.</p>
+
+<h2>two crude tools that work</h2>
+<p>a screenshot of a document carries none of the original's hidden layers, only what is visibly on screen (mind that the screenshot file itself may still get exif from your device). and paper is not safe either. many color laser printers stamp near-invisible yellow tracking dots that encode the printer's serial number and a timestamp, documented for years by the eff. the analog world has metadata too.</p>
+
+<h2>the full send routine</h2>
+<p>clean, encrypt, upload, then send the link and the passphrase through different channels. the complete recipe, with commands, is already written at <a href="https://0807.st/privacy">0807.st/privacy</a>. same kitchen, go read it.</p>
+
+<h2>sources</h2>
+<ul class="src">
+  <li><span class="n">[1]</span> <a href="https://0xacab.org/jvoisin/mat2">mat2, metadata anonymisation toolkit</a></li>
+  <li><span class="n">[2]</span> <a href="https://exiftool.org/">exiftool, read and write file metadata</a></li>
+  <li><span class="n">[3]</span> <a href="https://fas.org/publication/nsa_redacting_with_confidence/">nsa, redacting with confidence (via fas)</a></li>
+  <li><span class="n">[4]</span> <a href="https://www.eff.org/issues/printers">eff, printer tracking dots</a></li>
+  <li><span class="n">[5]</span> <a href="https://ssd.eff.org/module/why-metadata-matters">eff surveillance self-defense, why metadata matters</a></li>
+  <li><span class="n">[6]</span> <a href="https://support.microsoft.com/en-us/office/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks-356b7b5d-77af-44fe-a07f-9aa4d085a463">microsoft, remove hidden data by inspecting documents</a></li>
+  <li><span class="n">[7]</span> <a href="https://0807.st/privacy">0807.st/privacy, the full clean-and-send routine</a></li>
+</ul>
+
+<p class="center home"><a href="/">[ home ]</a></p>
+<p class="mascot right"><img src="/mascot.gif" alt=""></p>
+<p class="dv end" style="margin-top:1rem">.::&nbsp;&nbsp;eof&nbsp;&nbsp;::.</p>
+
+</body>
+</html>

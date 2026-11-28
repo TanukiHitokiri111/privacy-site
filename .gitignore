@@ -1,0 +1,13 @@
+# build and transfer leftovers
+*.tar.gz
+*.tgz
+
+# editor noise
+*.swp
+*~
+.DS_Store
+
+# if the mascots are not yours to redistribute, uncomment the next line.
+# the deploy scripts never delete anything, so the live gifs/ stays untouched.
+# gifs/
+*.bak*
